@@ -257,61 +257,199 @@ def generate_figure_3_4():
 # =============================================================================
 def generate_figure_3_5():
     print("[4/10] Generating Figure 3.5: OOD Safety Validation Gate...")
-    fig, ax = plt.subplots(figsize=(12, 6.5), dpi=300)
+    fig, ax = plt.subplots(figsize=(15, 8.2), dpi=300)
+    fig.patch.set_facecolor('#FFFFFF')
+    ax.set_facecolor('#FFFFFF')
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 64)
     ax.axis('off')
 
-    # Draw flowchart boxes
-    def draw_box(x, y, w, h, text, title, color='#F8FAFC', border='#0284C7', text_color='#0F172A'):
-        box = patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.03",
-                                     linewidth=1.8, edgecolor=border, facecolor=color)
-        ax.add_patch(box)
-        ax.text(x + w/2, y + h - 0.08, title, ha='center', va='top', fontsize=10, fontweight='bold', color=border)
-        ax.text(x + w/2, y + h/2 - 0.03, text, ha='center', va='center', fontsize=8.5, color=text_color, linespacing=1.3)
+    def draw_card(x, y, w, h, title, body, border='#0D9488', bg='#FFFFFF', header_bg='#0D9488', header_h=3.7, body_size=9.4):
+        # Drop shadow
+        shadow = patches.FancyBboxPatch(
+            (x + 0.35, y - 0.35), w, h,
+            boxstyle="round,pad=0.0,rounding_size=1.0",
+            linewidth=0, facecolor='#E2E8F0', alpha=0.65, zorder=1
+        )
+        ax.add_patch(shadow)
 
-    def draw_arrow(x1, y1, x2, y2, label=""):
-        ax.annotate('', xy=(x2, y2), xytext=(x1, y1),
-                    arrowprops=dict(facecolor='#475569', edgecolor='#475569', width=1.5, headwidth=7))
-        if label:
-            ax.text((x1+x2)/2, (y1+y2)/2 + 0.03, label, ha='center', va='bottom', fontsize=8.5, fontweight='bold', color='#2563EB')
+        # Outer card body
+        card = patches.FancyBboxPatch(
+            (x, y), w, h,
+            boxstyle="round,pad=0.0,rounding_size=1.0",
+            linewidth=1.8, edgecolor=border, facecolor=bg, zorder=2
+        )
+        ax.add_patch(card)
 
-    # Boxes
-    draw_box(0.02, 0.45, 0.16, 0.28, "Raw Radiograph\n(DICOM / PNG / JPEG)\nResolution: Any", "INPUT STUDY", color='#EFF6FF', border='#2563EB')
-    draw_arrow(0.18, 0.59, 0.24, 0.59)
+        # Colored header strip clipped cleanly to the rounded card shape
+        header_rect = patches.Rectangle(
+            (x, y + h - header_h), w, header_h,
+            linewidth=0, facecolor=header_bg, zorder=3
+        )
+        header_rect.set_clip_path(card)
+        ax.add_patch(header_rect)
 
-    # 4 Tests Grid
-    draw_box(0.24, 0.68, 0.22, 0.26, "Monochrome Check\nSaturation < 0.12\nHue Var < 0.15", "1. SPECTRAL CHECK", border='#0D9488')
-    draw_box(0.24, 0.36, 0.22, 0.26, "Plate Aspect Ratio\n0.55 ≤ W/H ≤ 1.60\nReject Banners/Wallpapers", "2. GEOMETRY CHECK", border='#0D9488')
-    draw_box(0.50, 0.68, 0.22, 0.26, "Shannon Entropy\nH > 4.5 bits/pixel\nReject Blank/Text Docs", "3. ENTROPY CHECK", border='#0D9488')
-    draw_box(0.50, 0.36, 0.22, 0.26, "Thoracic Symmetry\nBilateral r_sym ≥ 0.15\nLung Field Attenuation", "4. ANATOMICAL CHECK", border='#0D9488')
+        # Crisp border re-draw over clipped header edges
+        card_outline = patches.FancyBboxPatch(
+            (x, y), w, h,
+            boxstyle="round,pad=0.0,rounding_size=1.0",
+            linewidth=1.8, edgecolor=border, facecolor='none', zorder=4
+        )
+        ax.add_patch(card_outline)
 
-    draw_arrow(0.46, 0.81, 0.50, 0.81)
-    draw_arrow(0.46, 0.49, 0.50, 0.49)
-    draw_arrow(0.72, 0.81, 0.78, 0.72)
-    draw_arrow(0.72, 0.49, 0.78, 0.58)
+        # Header title text
+        ax.text(
+            x + w / 2.0, y + h - header_h / 2.0, title,
+            ha='center', va='center', fontsize=9.8, fontweight='bold',
+            color='#FFFFFF', zorder=5
+        )
 
-    # Decision
-    draw_box(0.78, 0.56, 0.18, 0.22, "Multi-Factor Synthesis\nAll 4 Tests Passed?", "VALIDATION GATE", border='#4F46E5', color='#EEF2FF')
+        # Body text centered strictly inside the lower non-header region
+        body_center_y = y + (h - header_h) / 2.0
+        ax.text(
+            x + w / 2.0, body_center_y, body,
+            ha='center', va='center', fontsize=body_size, color='#1E293B',
+            linespacing=1.42, zorder=5
+        )
 
-    # Pass Branch
-    draw_arrow(0.87, 0.78, 0.87, 0.90, "YES (CXR Verified)")
-    draw_box(0.75, 0.90, 0.24, 0.16, "[PASS] Activate AI Pipeline\n(EfficientNet-B3 + 14 U-Nets)\nGrad-CAM & Reporting", "AUTHORIZED", color='#ECFDF5', border='#059669')
+    def draw_arrow_line(x1, y1, x2, y2, color='#475569', lw=1.8):
+        ax.annotate(
+            '', xy=(x2, y2), xytext=(x1, y1),
+            arrowprops=dict(arrowstyle='-|>', color=color, lw=lw, mutation_scale=13, shrinkA=0, shrinkB=0),
+            zorder=3
+        )
 
-    # Fail Branch
-    draw_arrow(0.87, 0.56, 0.87, 0.38, "NO (OOD Rejected)")
-    draw_box(0.75, 0.20, 0.24, 0.18, "[FAIL] Inhibit Pathology Prediction\nFlag Clinical Violation\nPrompt Frontal Radiograph", "SAFETY REJECTION", color='#FEF2F2', border='#DC2626')
+    def draw_connector(x1, y1, x2, y2, color='#64748B', lw=1.6):
+        ax.plot([x1, x2], [y1, y2], color=color, lw=lw, solid_capstyle='round', zorder=2)
+
+    # Title Block
+    ax.text(
+        50, 61.2,
+        "Figure 3.5: MedXVision Pre-Inference Out-of-Distribution (OOD) Safety Validation Gate",
+        ha='center', va='center', fontsize=14.2, fontweight='bold', color='#0F172A'
+    )
+    ax.text(
+        50, 57.9,
+        "Physics-Informed Optical Attenuation, Thoracic Morphology, and Deep Computer Vision Verification Pipeline",
+        ha='center', va='center', fontsize=10.8, fontweight='600', color='#475569'
+    )
+
+    # Stage Labels above columns
+    ax.text(9.75, 53.8, "STUDY INGESTION", ha='center', va='center', fontsize=8.3, fontweight='bold', color='#64748B')
+    ax.text(30.0, 53.8, "OPTICAL & GEOMETRY FILTERS", ha='center', va='center', fontsize=8.3, fontweight='bold', color='#64748B')
+    ax.text(54.75, 53.8, "ATTENUATION, ANATOMY & OOD", ha='center', va='center', fontsize=8.3, fontweight='bold', color='#64748B')
+    ax.text(83.75, 54.6, "DECISION & CLINICAL ACTION", ha='center', va='center', fontsize=8.3, fontweight='bold', color='#64748B')
+
+    # Column 1: INPUT STUDY
+    draw_card(
+        2.0, 21.5, 15.5, 17.0,
+        "INPUT STUDY",
+        "Raw Radiograph\n(PNG / JPG / JPEG)\nNative Resolution\nRGB Color Matrix",
+        border='#2563EB', bg='#EFF6FF', header_bg='#2563EB'
+    )
+
+    # Column 2: 1. SPECTRAL CHECK & 2. GEOMETRY CHECK
+    draw_card(
+        20.5, 32.5, 19.0, 18.0,
+        "1. SPECTRAL CHECK",
+        "Monochrome Attenuation\nHigh Sat Ratio ≤ 0.12\nCircular Hue Var ≤ 0.15\nChannel Div ≤ 18.0",
+        border='#0D9488', bg='#F0FDFA', header_bg='#0D9488'
+    )
+    draw_card(
+        20.5, 10.5, 19.0, 18.0,
+        "2. GEOMETRY CHECK",
+        "Detector Plate Dimensions\nAspect Ratio:\n0.55 ≤ W/H ≤ 1.60\nReject Banners / Strips",
+        border='#0D9488', bg='#F0FDFA', header_bg='#0D9488'
+    )
+
+    # Column 3: 3. ENTROPY, 4. ANATOMY, 5. DEEP CV OOD
+    draw_card(
+        44.0, 39.0, 21.5, 13.0,
+        "3. ENTROPY & DENSITY",
+        "Shannon Entropy H ≥ 4.5 bits\nReject White (>60%) / Black (>85%)",
+        border='#0284C7', bg='#F0F9FF', header_bg='#0284C7', header_h=3.6, body_size=9.1
+    )
+    draw_card(
+        44.0, 23.5, 21.5, 13.0,
+        "4. THORACIC ANATOMY",
+        "Bilateral Symmetry r_sym ≥ 0.15\nLung Field Density & Texture",
+        border='#0284C7', bg='#F0F9FF', header_bg='#0284C7', header_h=3.6, body_size=9.1
+    )
+    draw_card(
+        44.0, 8.0, 21.5, 13.0,
+        "5. DEEP CV OOD FILTER",
+        "MobileNetV3-Small Classifier\nReject Non-Medical Objects",
+        border='#0284C7', bg='#F0F9FF', header_bg='#0284C7', header_h=3.6, body_size=9.1
+    )
+
+    # Column 4: VALIDATION GATE + PASS / FAIL OUTCOMES
+    draw_card(
+        70.0, 24.5, 27.5, 11.0,
+        "VALIDATION GATE (SYNTHESIS)",
+        "All 5 Safety Criteria Satisfied?\nCXR Validity Score: 82% – 99.5%",
+        border='#4F46E5', bg='#EEF2FF', header_bg='#4F46E5', header_h=3.6, body_size=9.3
+    )
+    draw_card(
+        70.0, 42.5, 27.5, 11.0,
+        "AUTHORIZED — AI PIPELINE ACTIVE",
+        "[PASS] Run EfficientNet-B3 + 14 U-Nets\nEnable Grad-CAM & Structured Reporting",
+        border='#059669', bg='#ECFDF5', header_bg='#059669', header_h=3.6, body_size=9.3
+    )
+    draw_card(
+        70.0, 6.5, 27.5, 11.0,
+        "SAFETY REJECTION — INFERENCE BLOCKED",
+        "[FAIL] Inhibit Pathology Prediction\nFlag Violation & Prompt Frontal CXR",
+        border='#DC2626', bg='#FEF2F2', header_bg='#DC2626', header_h=3.6, body_size=9.3
+    )
+
+    # Clean orthogonal connectors: Column 1 -> Column 2
+    draw_connector(17.5, 30.0, 19.0, 30.0)
+    draw_connector(19.0, 19.5, 19.0, 41.5)
+    draw_arrow_line(19.0, 41.5, 20.4, 41.5)
+    draw_arrow_line(19.0, 19.5, 20.4, 19.5)
+
+    # Clean orthogonal connectors: Column 2 -> Column 3
+    draw_connector(39.5, 41.5, 41.8, 41.5)
+    draw_connector(39.5, 19.5, 41.8, 19.5)
+    draw_connector(41.8, 14.5, 41.8, 45.5)
+    draw_arrow_line(41.8, 45.5, 43.9, 45.5)
+    draw_arrow_line(41.8, 30.0, 43.9, 30.0)
+    draw_arrow_line(41.8, 14.5, 43.9, 14.5)
+
+    # Clean orthogonal connectors: Column 3 -> Validation Gate
+    draw_connector(65.5, 45.5, 67.8, 45.5)
+    draw_connector(65.5, 30.0, 67.8, 30.0)
+    draw_connector(65.5, 14.5, 67.8, 14.5)
+    draw_connector(67.8, 14.5, 67.8, 45.5)
+    draw_arrow_line(67.8, 30.0, 69.9, 30.0)
+
+    # Decision arrows: Gate -> PASS (UP) & Gate -> FAIL (DOWN)
+    draw_arrow_line(83.75, 35.5, 83.75, 42.3, color='#059669', lw=2.2)
+    ax.text(
+        83.75, 39.0, "  YES (CXR Verified)  ",
+        ha='center', va='center', fontsize=8.4, fontweight='bold', color='#065F46',
+        bbox=dict(boxstyle='round,pad=0.25', facecolor='#D1FAE5', edgecolor='#059669', linewidth=1.1),
+        zorder=6
+    )
+
+    draw_arrow_line(83.75, 24.5, 83.75, 17.7, color='#DC2626', lw=2.2)
+    ax.text(
+        83.75, 21.0, "  NO (OOD Rejected)  ",
+        ha='center', va='center', fontsize=8.4, fontweight='bold', color='#991B1B',
+        bbox=dict(boxstyle='round,pad=0.25', facecolor='#FEE2E2', edgecolor='#DC2626', linewidth=1.1),
+        zorder=6
+    )
 
     # Footer callout
-    ax.text(0.50, 0.04,
-            "Clinical Safety Rationale: Prevents hallucinatory false-positive diagnoses when arbitrary non-medical imagery (e.g., sports photos, screenshots) are ingested.",
-            ha='center', va='center', fontsize=9, fontstyle='italic', color='#64748B')
+    ax.text(
+        50, 2.3,
+        "Clinical Safety Rationale: Prevents hallucinatory false-positive diagnoses when arbitrary non-medical imagery (e.g., sports photos, screenshots, documents) is ingested.",
+        ha='center', va='center', fontsize=9.0, fontstyle='italic', color='#475569'
+    )
 
-    ax.set_title("Figure 3.5: MedXVision Pre-Inference Out-of-Distribution (OOD) Safety Validation Gate Flow\nPhysics-Informed Optical & Anatomical Gate Enforcing Monochromatic Attenuation and Bilateral Symmetry",
-                 fontsize=12, fontweight='bold', pad=10)
-
-    ax.set_xlim(0, 1.02); ax.set_ylim(0, 1.12)
-    plt.tight_layout()
+    plt.tight_layout(pad=0.6)
     out_path = os.path.join(OUTPUT_DIR, "Figure_3_5_OOD_Safety_Validation_Gate.png")
-    fig.savefig(out_path, dpi=300)
+    fig.savefig(out_path, dpi=300, facecolor='#FFFFFF', bbox_inches='tight', pad_inches=0.2)
     plt.close(fig)
     print(f"Saved: {out_path}")
 

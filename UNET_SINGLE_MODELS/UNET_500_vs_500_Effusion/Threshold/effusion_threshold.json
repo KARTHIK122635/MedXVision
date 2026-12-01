@@ -1,0 +1,7 @@
+{
+    "disease": "Effusion",
+    "class_0": "No Finding",
+    "class_1": "Effusion",
+    "threshold": 0.4700000000000001,
+    "validation_accuracy": 0.756
+}

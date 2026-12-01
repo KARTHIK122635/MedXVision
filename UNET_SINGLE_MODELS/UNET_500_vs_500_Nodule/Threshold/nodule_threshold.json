@@ -1,0 +1,7 @@
+{
+    "disease": "Nodule",
+    "class_0": "No Finding",
+    "class_1": "Nodule",
+    "threshold": 0.4600000000000001,
+    "validation_accuracy": 0.564
+}

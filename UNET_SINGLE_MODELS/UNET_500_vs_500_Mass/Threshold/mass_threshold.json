@@ -1,0 +1,7 @@
+{
+    "disease": "Mass",
+    "class_0": "No Finding",
+    "class_1": "Mass",
+    "threshold": 0.6100000000000001,
+    "validation_accuracy": 0.702
+}

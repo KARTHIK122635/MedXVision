@@ -1,0 +1,2 @@
+disease,train_images,validation_images,test_images,train_class_0,train_class_1,validation_class_0,validation_class_1,test_class_0,test_class_1,threshold,validation_accuracy,accuracy,precision,recall,specificity,f1_score,auc,target_80_percent,model_path
+Hernia,656,289,282,500,156,250,39,250,32,0.6100000000000001,0.8961937716262975,0.8226950354609929,0.30434782608695654,0.4375,0.872,0.358974358974359,0.694375,True,/content/drive/MyDrive/NIH_ChestX-ray14/UNET_SINGLE_MODELS/UNET_500_vs_500_Hernia/unet_no_finding_vs_hernia_500_vs_500.keras

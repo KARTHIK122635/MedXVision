@@ -1,0 +1,7 @@
+{
+    "disease": "Hernia",
+    "class_0": "No Finding",
+    "class_1": "Hernia",
+    "threshold": 0.6100000000000001,
+    "validation_accuracy": 0.8961937716262975
+}

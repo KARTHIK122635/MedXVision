@@ -1,0 +1,6 @@
+,precision,recall,f1-score,support
+No Finding,0.708,0.708,0.708,250.0
+Pneumonia,0.72,0.748,0.734,250.0
+accuracy,0.728,0.728,0.728,0.728
+macro avg,0.714,0.728,0.721,500.0
+weighted avg,0.714,0.728,0.721,500.0

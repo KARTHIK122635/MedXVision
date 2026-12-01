@@ -1,0 +1,7 @@
+{
+    "disease": "Consolidation",
+    "class_0": "No Finding",
+    "class_1": "Consolidation",
+    "threshold": 0.54,
+    "validation_accuracy": 0.704
+}

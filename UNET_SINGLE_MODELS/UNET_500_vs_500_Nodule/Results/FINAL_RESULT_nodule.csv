@@ -1,0 +1,2 @@
+disease,train_images,validation_images,test_images,train_class_0,train_class_1,validation_class_0,validation_class_1,test_class_0,test_class_1,threshold,validation_accuracy,accuracy,precision,recall,specificity,f1_score,auc,target_80_percent,model_path
+Nodule,1000,500,500,500,500,250,250,250,250,0.4600000000000001,0.564,0.532,0.5272108843537415,0.62,0.444,0.5698529411764706,0.527216,False,/content/drive/MyDrive/NIH_ChestX-ray14/UNET_SINGLE_MODELS/UNET_500_vs_500_Nodule/unet_no_finding_vs_nodule_500_vs_500.keras

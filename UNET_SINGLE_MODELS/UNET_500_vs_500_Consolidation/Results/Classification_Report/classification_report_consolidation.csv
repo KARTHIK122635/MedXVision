@@ -1,0 +1,6 @@
+,precision,recall,f1-score,support
+No Finding,0.692,0.692,0.692,250.0
+Consolidation,0.704,0.732,0.718,250.0
+accuracy,0.712,0.712,0.712,0.712
+macro avg,0.698,0.712,0.705,500.0
+weighted avg,0.698,0.712,0.705,500.0

@@ -1,0 +1,22 @@
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large neural network model weights exceeding GitHub's 100 MB limit
+# (Preserves UNET_SINGLE_MODELS Config, Threshold, Results CSVs/PNGs, and best EfficientNet-B3 .pth)
+*.keras
+*.h5
+Multiclass_checkpoints/efficientnet_b3_last_checkpoint.pth
+
+# IDE / OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+Desktop.ini
+*.log
+.vscode/
+.idea/

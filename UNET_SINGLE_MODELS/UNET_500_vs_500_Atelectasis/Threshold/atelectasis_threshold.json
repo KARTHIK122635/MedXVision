@@ -1,0 +1,7 @@
+{
+    "disease": "Atelectasis",
+    "class_0": "No Finding",
+    "class_1": "Atelectasis",
+    "threshold": 0.6700000000000002,
+    "validation_accuracy": 0.7
+}

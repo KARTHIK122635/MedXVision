@@ -1,0 +1,31 @@
+{
+    "experiment": "UNET_500_vs_500",
+    "architecture": "U-Net Encoder Decoder Classifier",
+    "disease": "Consolidation",
+    "class_0": "No Finding",
+    "class_1": "Consolidation",
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 20,
+    "learning_rate": 0.001,
+    "clahe": true,
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_grid": [
+        8,
+        8
+    ],
+    "patient_level_split": true,
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15,
+    "threshold": 0.54,
+    "validation_accuracy": 0.704,
+    "test_accuracy": 0.712,
+    "test_precision": 0.704,
+    "test_recall": 0.732,
+    "test_specificity": 0.692,
+    "test_f1": 0.718,
+    "test_auc": 0.768,
+    "target_80_percent": false,
+    "model_path": "/content/drive/MyDrive/NIH_ChestX-ray14/UNET_SINGLE_MODELS/UNET_500_vs_500_Consolidation/unet_no_finding_vs_consolidation_500_vs_500.keras"
+}

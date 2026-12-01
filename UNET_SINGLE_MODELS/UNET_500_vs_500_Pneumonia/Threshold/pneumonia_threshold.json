@@ -1,0 +1,7 @@
+{
+    "disease": "Pneumonia",
+    "class_0": "No Finding",
+    "class_1": "Pneumonia",
+    "threshold": 0.52,
+    "validation_accuracy": 0.72
+}

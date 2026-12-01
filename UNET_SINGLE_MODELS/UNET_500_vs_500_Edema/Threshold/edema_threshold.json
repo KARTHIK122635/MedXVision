@@ -1,0 +1,7 @@
+{
+    "disease": "Edema",
+    "class_0": "No Finding",
+    "class_1": "Edema",
+    "threshold": 0.5500000000000002,
+    "validation_accuracy": 0.836
+}

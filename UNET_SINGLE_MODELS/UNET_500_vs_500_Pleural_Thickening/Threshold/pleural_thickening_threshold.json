@@ -1,0 +1,7 @@
+{
+    "disease": "Pleural_Thickening",
+    "class_0": "No Finding",
+    "class_1": "Pleural_Thickening",
+    "threshold": 0.49000000000000005,
+    "validation_accuracy": 0.578
+}

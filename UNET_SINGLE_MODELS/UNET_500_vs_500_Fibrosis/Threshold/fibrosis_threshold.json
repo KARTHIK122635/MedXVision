@@ -1,0 +1,7 @@
+{
+    "disease": "Fibrosis",
+    "class_0": "No Finding",
+    "class_1": "Fibrosis",
+    "threshold": 0.2,
+    "validation_accuracy": 0.6556701030927835
+}

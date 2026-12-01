@@ -1,0 +1,2 @@
+disease,threshold,validation_accuracy,accuracy,precision,recall,specificity,f1_score,auc,target_80_percent,model_path
+Consolidation,0.54,0.704,0.712,0.704,0.732,0.692,0.718,0.768,False,/content/drive/MyDrive/NIH_ChestX-ray14/UNET_SINGLE_MODELS/UNET_500_vs_500_Consolidation/unet_no_finding_vs_consolidation_500_vs_500.keras

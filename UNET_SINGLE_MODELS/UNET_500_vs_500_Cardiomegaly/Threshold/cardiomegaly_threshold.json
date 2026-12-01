@@ -1,0 +1,7 @@
+{
+    "disease": "Cardiomegaly",
+    "class_0": "No Finding",
+    "class_1": "Cardiomegaly",
+    "threshold": 0.5500000000000002,
+    "validation_accuracy": 0.782
+}

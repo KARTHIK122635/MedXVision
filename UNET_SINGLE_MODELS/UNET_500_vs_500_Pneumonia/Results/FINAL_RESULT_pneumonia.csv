@@ -1,0 +1,2 @@
+disease,threshold,validation_accuracy,accuracy,precision,recall,specificity,f1_score,auc,target_80_percent,model_path
+Pneumonia,0.52,0.72,0.728,0.72,0.748,0.708,0.734,0.792,False,/content/drive/MyDrive/NIH_ChestX-ray14/UNET_SINGLE_MODELS/UNET_500_vs_500_Pneumonia/unet_no_finding_vs_pneumonia_500_vs_500.keras

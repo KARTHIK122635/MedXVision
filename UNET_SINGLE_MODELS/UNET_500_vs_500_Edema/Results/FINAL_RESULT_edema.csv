@@ -1,0 +1,2 @@
+disease,train_images,validation_images,test_images,train_class_0,train_class_1,validation_class_0,validation_class_1,test_class_0,test_class_1,threshold,validation_accuracy,accuracy,precision,recall,specificity,f1_score,auc,target_80_percent,model_path
+Edema,1000,500,500,500,500,250,250,250,250,0.5500000000000002,0.836,0.818,0.7933579335793358,0.86,0.776,0.8253358925143954,0.8804960000000001,True,/content/drive/MyDrive/NIH_ChestX-ray14/UNET_SINGLE_MODELS/UNET_500_vs_500_Edema/unet_no_finding_vs_edema_500_vs_500.keras

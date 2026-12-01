@@ -1,0 +1,7 @@
+{
+    "disease": "Pneumothorax",
+    "class_0": "No Finding",
+    "class_1": "Pneumothorax",
+    "threshold": 0.5800000000000002,
+    "validation_accuracy": 0.764
+}
